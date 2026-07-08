@@ -27,7 +27,9 @@ if (!listing) {
     res.redirect("/listings");
 }
 console.log(listing);
-res.render("listings/show.ejs", { listing });
+res.render("listings/show.ejs", { listing,
+  mapToken: process.env.MAP_TOKEN
+ });
 }
 
 module.exports.createListing = async (req, res) => {
